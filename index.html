@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@600&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            
+            /* Background Image */
+            background-image: url('b.jpg'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(5px);
+            z-index: -1;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 1;
+            position: relative;
+        }
+
+        .gif-container img {
+            width: 200px;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5rem; 
+            color: #333;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            line-height: 1.4; 
+        }
+
+        .highlight-red {
+            color: #ff4757;
+            display: block; 
+            font-size: 3.5rem; 
+            margin-top: 10px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+            /* We need a specific height to keep layout stable */
+            height: 60px; 
+            position: relative;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .yes-btn {
+            background-color: #2ecc71;
+            z-index: 1;
+        }
+
+        .no-btn {
+            background-color: #ff4757;
+            z-index: 2; /* Sits on TOP of the Yes button */
+            position: fixed; /* Fixed allows it to fly anywhere on screen */
+            
+            /* IMPORTANT: We start with opacity 0 so you don't see it jump into place on load */
+            opacity: 0; 
+            transition: opacity 0.3s ease; /* Fade in nicely */
+        }
+
+        /* This class will be added by JS to enable the smooth movement */
+        .smooth-move {
+            transition: left 0.4s ease, top 0.4s ease;
+        }
+
+        .decoration-top-left {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 150px;
+        }
+
+        .decoration-bottom-right {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 150px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="overlay"></div>
+
+    <img src="deco.gif" alt="Love Decoration" class="decoration-top-left">
+
+    <div class="container">
+        <div class="gif-container">
+            <img src="deco1.gif" alt="Cute Valentine Bear">
+        </div>
+
+        <h1>
+            Hi Angel, tomorrow will be our 3rd Valentine's Day together.<br>
+            I will never get tired of asking...<br>
+            <span class="highlight-red">Will you be my Valentine?</span>
+        </h1>
+
+        <div class="buttons">
+            <button class="btn yes-btn" onclick="location.href='accepted.html'">Yes</button>
+            
+            <button class="btn no-btn" id="noBtn" onmouseover="moveButton()">No</button>
+        </div>
+    </div>
+
+    <img src="logo.gif" alt="Love Decoration" class="decoration-bottom-right">
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.querySelector('.yes-btn');
+
+        // Initial Setup: Place No button EXACTLY on top of Yes button
+        window.onload = function() {
+            const yesRect = yesBtn.getBoundingClientRect();
+            
+            // Set initial coordinates
+            noBtn.style.left = yesRect.left + 'px';
+            noBtn.style.top = yesRect.top + 'px';
+            
+            // Make it same size as Yes button
+            noBtn.style.width = yesRect.width + 'px';
+            noBtn.style.height = yesRect.height + 'px';
+
+            // Show the button
+            noBtn.style.opacity = '1';
+
+            // IMPORTANT: Add the transition class AFTER setting the initial position.
+            // This prevents it from "gliding" into the center from the corner on load.
+            setTimeout(() => {
+                noBtn.classList.add('smooth-move');
+            }, 100);
+        };
+
+        function moveButton() {
+            // Calculate random spot
+            const maxWidth = window.innerWidth - noBtn.offsetWidth;
+            const maxHeight = window.innerHeight - noBtn.offsetHeight;
+
+            const randomX = Math.floor(Math.random() * maxWidth);
+            const randomY = Math.floor(Math.random() * maxHeight);
+
+            // Move it there smoothly
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+    </script>
+</body>
+</html>
